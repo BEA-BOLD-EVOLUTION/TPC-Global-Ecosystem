@@ -34,6 +34,17 @@ Inspecting the two consuming repos' **build files** (not just mentions) shows **
 
 > **Confidence note:** Upstreams are identified **by name**. The fork's exact `parent` field was not read from the GitHub API (that would require attaching write credentials to every fork), so for a plain mirror this is the upstream, but it is not `parent`-confirmed. Every upstream in the **Identified** table below was checked via the GitHub API to confirm a repo of that name **exists under the named owner**. Rows in **Needs confirmation** could not be resolved to a single upstream — confirm them before relying on the link.
 
+## Keep — retained, not for deletion
+
+Per decision (2026-08-05), forks sourced from **EulerStream** and **isaackogan** are **kept** — they are active TikTok LIVE tooling the org relies on. **Exclude these from the deletion pass.** They remain listed in Identified upstreams below (flagged **keep**) for reference.
+
+| Fork | Upstream | Source |
+| --- | --- | --- |
+| `Euler-Connect` | https://github.com/EulerStream/Euler-Connect | EulerStream |
+| `Euler-WebSocket-SDK` | https://github.com/EulerStream/Euler-WebSocket-SDK | EulerStream |
+| `TikTok-Live-Api` | https://github.com/EulerStream/TikTok-Live-Api | EulerStream |
+| `tiktok-webcast-protobuf` | https://github.com/isaackogan/TikTok-Webcast-Protobuf | isaackogan |
+
 ## Identified upstreams
 
 | Org fork | Upstream original |
@@ -53,8 +64,8 @@ Inspecting the two consuming repos' **build files** (not just mentions) shows **
 | `darwinkit` | https://github.com/progrium/darwinkit |
 | `discord-api-docs` | https://github.com/discord/discord-api-docs |
 | `electron` | https://github.com/electron/electron |
-| `Euler-Connect` | https://github.com/EulerStream/Euler-Connect |
-| `Euler-WebSocket-SDK` | https://github.com/EulerStream/Euler-WebSocket-SDK |
+| `Euler-Connect` | https://github.com/EulerStream/Euler-Connect · **keep** |
+| `Euler-WebSocket-SDK` | https://github.com/EulerStream/Euler-WebSocket-SDK · **keep** |
 | `examples-next-prisma-starter` | https://github.com/trpc/examples-next-prisma-starter |
 | `faceswap` | https://github.com/deepfakes/faceswap |
 | `full_web_converter_To_flutter_App` | https://github.com/MrBeboApp/full_web_converter_To_flutter_App |
@@ -72,10 +83,10 @@ Inspecting the two consuming repos' **build files** (not just mentions) shows **
 | `stripe-node` | https://github.com/stripe/stripe-node |
 | `tailwindcss` | https://github.com/tailwindlabs/tailwindcss |
 | `TikTok-Chat-Reader` | https://github.com/zerodytrash/TikTok-Chat-Reader |
-| `TikTok-Live-Api` | https://github.com/EulerStream/TikTok-Live-Api |
+| `TikTok-Live-Api` | https://github.com/EulerStream/TikTok-Live-Api · **keep** |
 | `TikTok-Live-Connector` | https://github.com/zerodytrash/TikTok-Live-Connector |
 | `tiktok-business-api-sdk` | https://github.com/tiktok/tiktok-business-api-sdk |
-| `tiktok-webcast-protobuf` | https://github.com/isaackogan/TikTok-Webcast-Protobuf |
+| `tiktok-webcast-protobuf` | https://github.com/isaackogan/TikTok-Webcast-Protobuf · **keep** |
 | `TikTokLiveJava` | https://github.com/jwdeveloper/TikTokLiveJava |
 | `training-video-generator` | https://github.com/3thirty3gitter/training-video-generator |
 | `update.electronjs.org` | https://github.com/electron/update.electronjs.org |
