@@ -12,6 +12,23 @@ This catalog preserves a pointer to each fork's **upstream original** so the org
 
 > **Before deleting any fork you actually worked in,** check it for commits you made on top of the upstream (`git log upstream/main..HEAD`). A plain mirror is safe to delete; a fork you added unique work to is not.
 
+## ⚠️ Impact check — forks referenced by active repos
+
+A code search across the org found that **six forks are referenced by developed repos**. Deleting these will break a setup script, a submodule, or documented "custom library" infrastructure. **Update or vendor the reference first, then delete.** The remaining forks in this catalog had no references anywhere in the org's code and are safe to delete.
+
+| Fork | Referenced by | How it's used | Before deleting |
+| --- | --- | --- | --- |
+| `training-video-generator` | `BEA-Training-Engine` | `bea-training-engine-spike/setup.sh` clones it at setup | Repoint the clone to the upstream (`3thirty3gitter/training-video-generator`) or vendor it |
+| `reaper` | `BEA-Training-Engine` | Security-audit spec adds it as a git submodule (`tools/reaper`) | Repoint the submodule URL, or drop it if the spec isn't implemented |
+| `full_web_converter_To_flutter_App` | `BEA-Training-Engine` | KLING mobile-wrapper spec names it "tooling lead (forked)" | Repoint to upstream (`MrBeboApp/…`) before relying on it |
+| `gotiktoklive` | `Toklytics-LiveIQ` | Documented custom fork library (competitive-intelligence) | Confirm no deploy/infra pulls this fork; repoint or vendor |
+| `TikTok-Live-Connector` | `Toklytics-LiveIQ` | Documented custom fork library | Confirm no deploy/infra pulls this fork; repoint or vendor |
+| `TikTokLiveJava` | `Toklytics-LiveIQ` | Documented custom fork library | Confirm no deploy/infra pulls this fork; repoint or vendor |
+
+> These references live in a setup script, spec docs, and source-code comments — **not** in `package.json` / `go.mod` / `requirements.txt` / `.gitmodules` (no live package-manager dependency on any fork was found). So the break is at clone/setup/deploy time, not at `npm install`. The Toklytics-LiveIQ TikTok libraries are described as **BEA-enhanced forks**, so deleting them also loses those enhancements unless the fork is preserved elsewhere.
+>
+> _Caveat:_ code search covers indexed default branches of accessible repos. References on non-default branches, in unindexed repos, or built dynamically at runtime may not appear — spot-check the two consumers (`BEA-Training-Engine`, `Toklytics-LiveIQ`) before deleting their forks.
+
 > **Confidence note:** Upstreams are identified **by name**. The fork's exact `parent` field was not read from the GitHub API (that would require attaching write credentials to every fork), so for a plain mirror this is the upstream, but it is not `parent`-confirmed. Every upstream in the **Identified** table below was checked via the GitHub API to confirm a repo of that name **exists under the named owner**. Rows in **Needs confirmation** could not be resolved to a single upstream — confirm them before relying on the link.
 
 ## Identified upstreams
@@ -39,7 +56,7 @@ This catalog preserves a pointer to each fork's **upstream original** so the org
 | `faceswap` | https://github.com/deepfakes/faceswap |
 | `full_web_converter_To_flutter_App` | https://github.com/MrBeboApp/full_web_converter_To_flutter_App |
 | `getting-started-activity` | https://github.com/discord/getting-started-activity |
-| `gotiktoklive` | https://github.com/Davincible/gotiktoklive |
+| `gotiktoklive` | https://github.com/steampoweredtaco/gotiktoklive |
 | `Local-NotebookLM` | https://github.com/Goekdeniz-Guelmez/Local-NotebookLM |
 | `marketingskills` | https://github.com/coreyhaines31/marketingskills |
 | `mcp-obsidian` | https://github.com/MarkusPfundstein/mcp-obsidian |
@@ -57,6 +74,7 @@ This catalog preserves a pointer to each fork's **upstream original** so the org
 | `tiktok-business-api-sdk` | https://github.com/tiktok/tiktok-business-api-sdk |
 | `tiktok-webcast-protobuf` | https://github.com/isaackogan/TikTok-Webcast-Protobuf |
 | `TikTokLiveJava` | https://github.com/jwdeveloper/TikTokLiveJava |
+| `training-video-generator` | https://github.com/3thirty3gitter/training-video-generator |
 | `update.electronjs.org` | https://github.com/electron/update.electronjs.org |
 
 ## Needs confirmation
@@ -71,7 +89,6 @@ Names that map to more than one plausible upstream, or that are too generic to a
 | `agent-skillsnew` | The "…new" suffix implies a rename; base upstream is one of the ambiguous agent-skills repos above. Confirm. |
 | `notebooklm-skill` | Two strong candidates: [`PleasePrompto/notebooklm-skill`](https://github.com/PleasePrompto/notebooklm-skill) (~7.5k★) or [`claude-world/notebooklm-skill`](https://github.com/claude-world/notebooklm-skill) (~406★). Confirm which. |
 | `notebooklm-prompts` | Possibly [`GMartin-Data/notebooklm-prompts`](https://github.com/GMartin-Data/notebooklm-prompts) (~165★) — several similarly named repos exist. Confirm. |
-| `training-video-generator` | Ambiguous — `kanopi/training-video-generator` or `3thirty3gitter/training-video-generator` (NotebookLM-based); all very small. Confirm. |
 | `ai` | Too generic — thousands of repos named "ai" (e.g. `vercel/ai`); no way to attribute. Confirm. |
 | `mybrain` | Generic name, no dominant/contextual match. Confirm. |
 | `bot-creator` | Generic name, no dominant/contextual match. Confirm. |
