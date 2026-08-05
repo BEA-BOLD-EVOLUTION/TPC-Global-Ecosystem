@@ -12,22 +12,25 @@ This catalog preserves a pointer to each fork's **upstream original** so the org
 
 > **Before deleting any fork you actually worked in,** check it for commits you made on top of the upstream (`git log upstream/main..HEAD`). A plain mirror is safe to delete; a fork you added unique work to is not.
 
-## ⚠️ Impact check — forks referenced by active repos
+## Impact check — forks referenced by active repos
 
-A code search across the org found that **six forks are referenced by developed repos**. Deleting these will break a setup script, a submodule, or documented "custom library" infrastructure. **Update or vendor the reference first, then delete.** The remaining forks in this catalog had no references anywhere in the org's code and are safe to delete.
+Inspecting the two consuming repos' **build files** (not just mentions) shows **no fork is a hard build/deploy dependency**. Six forks are *named* by developed repos, but in docs, code comments, or a deprecated spike script — never in a live package manifest. Deleting any of them will **not** break a build or deploy; only some documentation/scripts would point at a dead URL. The other forks in this catalog aren't referenced anywhere and are safe to delete outright.
 
-| Fork | Referenced by | How it's used | Before deleting |
+| Fork | Named by | Actual wiring (verified) | Real impact of deleting |
 | --- | --- | --- | --- |
-| `training-video-generator` | `BEA-Training-Engine` | `bea-training-engine-spike/setup.sh` clones it at setup | Repoint the clone to the upstream (`3thirty3gitter/training-video-generator`) or vendor it |
-| `reaper` | `BEA-Training-Engine` | Security-audit spec adds it as a git submodule (`tools/reaper`) | Repoint the submodule URL, or drop it if the spec isn't implemented |
-| `full_web_converter_To_flutter_App` | `BEA-Training-Engine` | KLING mobile-wrapper spec names it "tooling lead (forked)" | Repoint to upstream (`MrBeboApp/…`) before relying on it |
-| `gotiktoklive` | `Toklytics-LiveIQ` | Documented custom fork library (competitive-intelligence) | Confirm no deploy/infra pulls this fork; repoint or vendor |
-| `TikTok-Live-Connector` | `Toklytics-LiveIQ` | Documented custom fork library | Confirm no deploy/infra pulls this fork; repoint or vendor |
-| `TikTokLiveJava` | `Toklytics-LiveIQ` | Documented custom fork library | Confirm no deploy/infra pulls this fork; repoint or vendor |
+| `training-video-generator` | `BEA-Training-Engine` | Cloned by `bea-training-engine-spike/setup.sh` — **but the project pivoted away** to a DIY pipeline (`src/video_renderer.py`; PIL + Kokoro TTS + ffmpeg). Findings doc calls the fork unsuitable. | Low — only the deprecated spike script breaks. Remove/repoint that clone line. |
+| `reaper` | `BEA-Training-Engine` | Only in a **draft** security-audit spec ("add as submodule"). **No `.gitmodules` exists** — never implemented. | None — update the draft spec. |
+| `full_web_converter_To_flutter_App` | `BEA-Training-Engine` | Only in a **draft** KLING mobile-wrapper spec ("tooling lead"). Not implemented. | None — update the draft spec. |
+| `TikTok-Live-Connector` | `Toklytics-LiveIQ` | App installs the **upstream npm package** `tiktok-live-connector@^2.4.3` (`package.json`; Docker runs `npm install`). Fork named only in a code comment + `CUSTOM-TIKTOK-INFRASTRUCTURE.md`. | Low — build/deploy unaffected; only those docs go stale. |
+| `gotiktoklive` | `Toklytics-LiveIQ` | Named only in a comment + doc. **No build file references it** (no `go.mod` dep anywhere in the org). | Low — no consumer found. |
+| `TikTokLiveJava` | `Toklytics-LiveIQ` | Named only in a comment + doc. **No build file references it** (no `pom.xml` dep found). | Low — no consumer found. |
 
-> These references live in a setup script, spec docs, and source-code comments — **not** in `package.json` / `go.mod` / `requirements.txt` / `.gitmodules` (no live package-manager dependency on any fork was found). So the break is at clone/setup/deploy time, not at `npm install`. The Toklytics-LiveIQ TikTok libraries are described as **BEA-enhanced forks**, so deleting them also loses those enhancements unless the fork is preserved elsewhere.
->
-> _Caveat:_ code search covers indexed default branches of accessible repos. References on non-default branches, in unindexed repos, or built dynamically at runtime may not appear — spot-check the two consumers (`BEA-Training-Engine`, `Toklytics-LiveIQ`) before deleting their forks.
+**Bottom line:** none of the six is a real build/deploy dependency. The only genuine runtime reference — `training-video-generator` in the spike `setup.sh` — sits on a code path the team already abandoned. Optional light cleanup so nothing points at a dead URL after deletion:
+
+- `BEA-Training-Engine`: remove/repoint the `training-video-generator` clone in `bea-training-engine-spike/setup.sh`; update the `reaper` and `full_web_converter_To_flutter_App` draft specs.
+- `Toklytics-LiveIQ`: update the fork mentions in `lib/ai/competitive-intelligence/config.ts` (comment) and `docs/CUSTOM-TIKTOK-INFRASTRUCTURE.md` to point at the upstreams — the app already runs on the npm package.
+
+> _Caveat:_ this reflects each repo's **default branch** (GitHub code search) plus its `package.json`/`Dockerfile`. A separate unindexed service, a non-default branch, or a runtime-built URL could still reference a fork, though none was found. `CUSTOM-TIKTOK-INFRASTRUCTURE.md` describes `TikTok-Live-Connector` as "integrated into monitoring daemon" — if that daemon is a separate service outside this repo, check it before deleting `TikTok-Live-Connector`/`gotiktoklive`/`TikTokLiveJava`.
 
 > **Confidence note:** Upstreams are identified **by name**. The fork's exact `parent` field was not read from the GitHub API (that would require attaching write credentials to every fork), so for a plain mirror this is the upstream, but it is not `parent`-confirmed. Every upstream in the **Identified** table below was checked via the GitHub API to confirm a repo of that name **exists under the named owner**. Rows in **Needs confirmation** could not be resolved to a single upstream — confirm them before relying on the link.
 
