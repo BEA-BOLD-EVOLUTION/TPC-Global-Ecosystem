@@ -116,13 +116,16 @@ TPC-Global-Ecosystem
 
 ## In Work
 
-A status view of work that is actively being built but not yet shipped. This is **not** a third branch — it's a lens over the ecosystem. Every item still belongs to a product and creator goal; it lives here only while it's in progress, and graduates out (its "in progress" note is removed) once it ships.
+A status view of work that is actively being built but not yet shipped. This is **not** a third branch — it's a lens over the ecosystem. Every item maps to a creator goal and a product; while a product placement is still being decided it is marked _(provisional)_, and it graduates out of this section (its row is removed) once it ships.
 
 | Item | Product | Creator Goal | Repository | Status |
 | --- | --- | --- | --- | --- |
 | toklytics Discord bot | [LiveIQ](./Creator-Lifecycle/Grow-Your-Audience/LiveIQ.md) | Grow Your Audience | [`toklytics`](https://github.com/BEA-BOLD-EVOLUTION/toklytics) _(private)_ | In progress |
+| BEA Live Guide | BEA Training Engine _or_ LiveIQ _(provisional)_ | Grow Your Audience | [`BEA-Live-Guide`](https://github.com/BEA-BOLD-EVOLUTION/BEA-Live-Guide) _(public)_ | In progress |
+| LMS (Learning Management) | BEA Training Engine _(provisional)_ | Grow Your Audience | [`LMS`](https://github.com/BEA-BOLD-EVOLUTION/LMS) _(public)_ | In progress |
+| TikTok User Names | Social Verify _(provisional)_ | Build a Trusted Community | [`TikTok-User-Names`](https://github.com/BEA-BOLD-EVOLUTION/TikTok-User-Names) _(private)_ | In progress |
 
-New in-progress work is added here when it starts and removed when it ships. Do not add speculative future work — only things actually being built.
+New in-progress work is added here when it starts and removed when it ships. Once a _(provisional)_ product placement is confirmed, the repo is also linked from that product's own doc. Do not add speculative future work — only things actually being built.
 
 ## Guiding Principles
 
