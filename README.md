@@ -109,9 +109,12 @@ TPC-Global-Ecosystem
 │       ├── OBS-Tools.md
 │       └── Overlay-Tools.md
 │
-└── People
-    ├── README.md
-    └── Bold-Evolution-Agency.md
+├── People
+│   ├── README.md
+│   └── Bold-Evolution-Agency.md
+│
+└── Reference
+    └── Forked-Repositories.md
 ```
 
 ## In Work
@@ -149,3 +152,7 @@ This repository becomes the canonical reference for:
 - Future team members
 
 Every repository in GitHub should ultimately point back to this ecosystem rather than trying to explain the entire company itself.
+
+## Reference
+
+- [Forked Repositories](./Reference/Forked-Repositories.md) — catalog of external forks mirrored into the org, each with a pointer to its upstream original so the org copies can be safely deleted.
