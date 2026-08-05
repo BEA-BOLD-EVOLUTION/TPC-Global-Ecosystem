@@ -27,6 +27,6 @@ Implemented as a coordination system that schedules battles, manages participant
 
 ### Repositories
 
-- _Repositories that implement BEA Battle Manager are referenced here as they are formalized._
+- [`BEA_Battles`](https://github.com/BEA-BOLD-EVOLUTION/BEA_Battles) — primary implementation _(private)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.

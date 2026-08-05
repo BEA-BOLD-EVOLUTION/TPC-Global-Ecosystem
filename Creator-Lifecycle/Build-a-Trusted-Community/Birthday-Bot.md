@@ -26,6 +26,6 @@ Implemented as an automation that tracks member birthdays and delivers celebrato
 
 ### Repositories
 
-- _Repositories that implement Birthday Bot are referenced here as they are formalized._
+- [`Discord-Bday-Bot`](https://github.com/BEA-BOLD-EVOLUTION/Discord-Bday-Bot) — primary implementation _(public)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.

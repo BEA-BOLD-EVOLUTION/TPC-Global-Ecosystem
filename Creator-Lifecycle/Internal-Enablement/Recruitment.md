@@ -26,6 +26,6 @@ Implemented as tooling and workflow that supports sourcing, evaluating, and onbo
 
 ### Repositories
 
-- _Repositories that implement Recruitment are referenced here as they are formalized._
+- [`BEA_Recruitment-`](https://github.com/BEA-BOLD-EVOLUTION/BEA_Recruitment-) — primary implementation _(private)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.

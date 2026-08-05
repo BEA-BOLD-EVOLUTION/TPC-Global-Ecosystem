@@ -26,6 +26,6 @@ Implemented as a training and curriculum system that delivers structured program
 
 ### Repositories
 
-- _Repositories that implement the BEA Training Engine are referenced here as they are formalized._
+- [`BEA-Training-Engine`](https://github.com/BEA-BOLD-EVOLUTION/BEA-Training-Engine) — primary implementation _(private)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.

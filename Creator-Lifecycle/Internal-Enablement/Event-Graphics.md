@@ -26,6 +26,6 @@ Implemented as templates and tooling for generating event and promotional graphi
 
 ### Repositories
 
-- _Repositories that implement Event Graphics are referenced here as they are formalized._
+- [`TikTok-Live-Event-Graphic-Engine`](https://github.com/BEA-BOLD-EVOLUTION/TikTok-Live-Event-Graphic-Engine) — primary implementation _(private)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.

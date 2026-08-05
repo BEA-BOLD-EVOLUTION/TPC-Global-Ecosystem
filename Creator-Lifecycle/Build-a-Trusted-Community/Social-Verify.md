@@ -26,6 +26,6 @@ Implemented as a verification system that validates member identity or social pr
 
 ### Repositories
 
-- _Repositories that implement Social Verify are referenced here as they are formalized._
+- [`TikTokVerify`](https://github.com/BEA-BOLD-EVOLUTION/TikTokVerify) — primary implementation _(private)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.

@@ -27,6 +27,6 @@ LiveIQ is implemented as a data ingestion and analytics system. It pulls creator
 
 ### Repositories
 
-- _Repositories that implement LiveIQ are referenced here as they are formalized._
+- [`Toklytics-LiveIQ`](https://github.com/BEA-BOLD-EVOLUTION/Toklytics-LiveIQ) — primary implementation _(private)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.

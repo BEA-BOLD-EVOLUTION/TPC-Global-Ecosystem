@@ -26,6 +26,6 @@ Implemented as a matching / recommendation system that scores and pairs creators
 
 ### Repositories
 
-- _Repositories that implement MatchIQ are referenced here as they are formalized._
+- [`Toklytics-MatchIQ`](https://github.com/BEA-BOLD-EVOLUTION/Toklytics-MatchIQ) — primary implementation _(private)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.

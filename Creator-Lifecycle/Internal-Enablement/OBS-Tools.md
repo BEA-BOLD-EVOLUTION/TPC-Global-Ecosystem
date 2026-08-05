@@ -26,6 +26,6 @@ Implemented as scenes, plugins, scripts, or configuration that streamline OBS pr
 
 ### Repositories
 
-- _Repositories that implement OBS Tools are referenced here as they are formalized._
+- [`OBS-TikTokLiveStudio`](https://github.com/BEA-BOLD-EVOLUTION/OBS-TikTokLiveStudio) — primary implementation _(public)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.
