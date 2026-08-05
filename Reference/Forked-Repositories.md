@@ -12,71 +12,71 @@ This catalog preserves a pointer to each fork's **upstream original** so the org
 
 > **Before deleting any fork you actually worked in,** check it for commits you made on top of the upstream (`git log upstream/main..HEAD`). A plain mirror is safe to delete; a fork you added unique work to is not.
 
-> ⚠️ **Confidence note:** Per the chosen approach, upstreams below are identified from knowledge, **not** GitHub-API-verified. Rows in the **Needs confirmation** table are ones I could not confidently place — please confirm or correct them before relying on the link.
+> **Confidence note:** Upstreams are identified **by name**. The fork's exact `parent` field was not read from the GitHub API (that would require attaching write credentials to every fork), so for a plain mirror this is the upstream, but it is not `parent`-confirmed. Every upstream in the **Identified** table below was checked via the GitHub API to confirm a repo of that name **exists under the named owner**. Rows in **Needs confirmation** could not be resolved to a single upstream — confirm them before relying on the link.
 
 ## Identified upstreams
 
 | Org fork | Upstream original |
 | --- | --- |
+| `12-factor-agents` | https://github.com/humanlayer/12-factor-agents |
+| `Agent-Skills-for-Context-Engineering` | https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering |
 | `anthropic-sdk-typescript` | https://github.com/anthropics/anthropic-sdk-typescript |
-| `claude-code` | https://github.com/anthropics/claude-code |
-| `claude-cookbooks` | https://github.com/anthropics/claude-cookbooks |
+| `awesome-notebookLM-prompts` | https://github.com/serenakeyitan/awesome-notebookLM-prompts |
 | `awesome-react` | https://github.com/enaqx/awesome-react |
 | `bazelisk` | https://github.com/bazelbuild/bazelisk |
 | `casterlabs-ui` | https://github.com/Casterlabs/casterlabs-ui |
+| `claude-code` | https://github.com/anthropics/claude-code |
+| `claude-cookbooks` | https://github.com/anthropics/claude-cookbooks |
+| `claude-plugins-official` | https://github.com/anthropics/claude-plugins-official |
+| `CloakBrowser` | https://github.com/CloakHQ/CloakBrowser |
+| `CopyTikFinity-Overlay-Editor` | https://github.com/BadWise/TikFinity-Overlay-Editor |
 | `darwinkit` | https://github.com/progrium/darwinkit |
 | `discord-api-docs` | https://github.com/discord/discord-api-docs |
-| `getting-started-activity` | https://github.com/discord/getting-started-activity |
 | `electron` | https://github.com/electron/electron |
-| `update.electronjs.org` | https://github.com/electron/update.electronjs.org |
+| `Euler-Connect` | https://github.com/EulerStream/Euler-Connect |
+| `Euler-WebSocket-SDK` | https://github.com/EulerStream/Euler-WebSocket-SDK |
 | `examples-next-prisma-starter` | https://github.com/trpc/examples-next-prisma-starter |
 | `faceswap` | https://github.com/deepfakes/faceswap |
-| `12-factor-agents` | https://github.com/humanlayer/12-factor-agents |
+| `full_web_converter_To_flutter_App` | https://github.com/MrBeboApp/full_web_converter_To_flutter_App |
+| `getting-started-activity` | https://github.com/discord/getting-started-activity |
+| `gotiktoklive` | https://github.com/Davincible/gotiktoklive |
+| `Local-NotebookLM` | https://github.com/Goekdeniz-Guelmez/Local-NotebookLM |
+| `marketingskills` | https://github.com/coreyhaines31/marketingskills |
 | `mcp-obsidian` | https://github.com/MarkusPfundstein/mcp-obsidian |
+| `notebooklm-mcp-secure` | https://github.com/Pantheon-Security/notebooklm-mcp-secure |
+| `notebooklm-py` | https://github.com/teng-lin/notebooklm-py |
 | `obs-studio` | https://github.com/obsproject/obs-studio |
+| `openclaw` | https://github.com/openclaw/openclaw |
+| `prompts.chat` | https://github.com/f/prompts.chat |
 | `Scrapegraph-ai` | https://github.com/ScrapeGraphAI/Scrapegraph-ai |
 | `stripe-node` | https://github.com/stripe/stripe-node |
 | `tailwindcss` | https://github.com/tailwindlabs/tailwindcss |
-| `tiktok-business-api-sdk` | https://github.com/tiktok/tiktok-business-api-sdk |
-| `TikTok-Live-Connector` | https://github.com/zerodytrash/TikTok-Live-Connector |
 | `TikTok-Chat-Reader` | https://github.com/zerodytrash/TikTok-Chat-Reader |
+| `TikTok-Live-Api` | https://github.com/EulerStream/TikTok-Live-Api |
+| `TikTok-Live-Connector` | https://github.com/zerodytrash/TikTok-Live-Connector |
+| `tiktok-business-api-sdk` | https://github.com/tiktok/tiktok-business-api-sdk |
+| `tiktok-webcast-protobuf` | https://github.com/isaackogan/TikTok-Webcast-Protobuf |
 | `TikTokLiveJava` | https://github.com/jwdeveloper/TikTokLiveJava |
-| `gotiktoklive` | https://github.com/Davincible/gotiktoklive |
-| `Euler-WebSocket-SDK` | https://github.com/EulerStream/Euler-WebSocket-SDK |
-| `Euler-Connect` | https://github.com/EulerStream/Euler-Connect |
-| `openclaw` | https://github.com/openclaw/openclaw |
+| `update.electronjs.org` | https://github.com/electron/update.electronjs.org |
 
 ## Needs confirmation
 
-Generic or ambiguous names I could not confidently trace to a single upstream. Best guesses are noted; please verify the exact owner/repo.
+Names that map to more than one plausible upstream, or that are too generic to attribute. A strong candidate is given where one exists — please confirm the exact owner/repo (the fork's `parent` on GitHub is the definitive answer).
 
-| Org fork | Best guess / note |
+| Org fork | Best candidate / note |
 | --- | --- |
-| `ai` | Ambiguous — possibly `vercel/ai`. Confirm. |
-| `skills` | Possibly `anthropics/skills`. Confirm. |
-| `agent-skills` | An "agent skills" fork — owner unknown. Confirm. |
-| `agentskills` | An "agent skills" fork — owner unknown. Confirm. |
-| `agent-skillsnew` | An "agent skills" fork — owner unknown. Confirm. |
-| `Agent-Skills-for-Context-Engineering` | Owner unknown. Confirm. |
-| `marketingskills` | Owner unknown. Confirm. |
-| `notebooklm-skill` | NotebookLM-related fork — owner unknown. Confirm. |
-| `notebooklm-mcp-secure` | NotebookLM-related fork — owner unknown. Confirm. |
-| `notebooklm-py` | NotebookLM-related fork — owner unknown. Confirm. |
-| `notebooklm-prompts` | NotebookLM-related fork — owner unknown. Confirm. |
-| `awesome-notebookLM-prompts` | NotebookLM-related fork — owner unknown. Confirm. |
-| `Local-NotebookLM` | NotebookLM-related fork — owner unknown. Confirm. |
-| `prompts.chat` | Possibly `f/awesome-chatgpt-prompts` (site: prompts.chat). Confirm. |
-| `claude-plugins-official` | Anthropic-related plugin fork — exact repo unknown. Confirm. |
-| `CopyTikFinity-Overlay-Editor` | TikFinity overlay-editor fork — owner unknown. Confirm. |
-| `TikTok-Live-Api` | TikTok live API fork — possibly EulerStream. Confirm. |
-| `tiktok-webcast-protobuf` | TikTok webcast protobuf fork — owner unknown. Confirm. |
-| `CloakBrowser` | Owner unknown. Confirm. |
-| `mybrain` | Generic name — owner unknown. Confirm. |
-| `training-video-generator` | Generic name — owner unknown. Confirm. |
-| `bot-creator` | Generic name — owner unknown. Confirm. |
-| `reaper` | Generic name — owner unknown. Confirm. |
-| `manatee` | Generic name — owner unknown. Confirm. |
-| `full_web_converter_To_flutter_App` | Generic name — owner unknown. Confirm. |
+| `skills` | Likely [`anthropics/skills`](https://github.com/anthropics/skills) (canonical "Agent Skills", ~166k★) — but "skills" is generic. Confirm. |
+| `agent-skills` | Likely [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) (top match, ~82k★) — but many "agent-skills" repos exist (vercel-labs, VoltAgent, …). Confirm. |
+| `agentskills` | Possibly `agentskills/agentskills` (single-word namesake) — not independently verified. Confirm. |
+| `agent-skillsnew` | The "…new" suffix implies a rename; base upstream is one of the ambiguous agent-skills repos above. Confirm. |
+| `notebooklm-skill` | Two strong candidates: [`PleasePrompto/notebooklm-skill`](https://github.com/PleasePrompto/notebooklm-skill) (~7.5k★) or [`claude-world/notebooklm-skill`](https://github.com/claude-world/notebooklm-skill) (~406★). Confirm which. |
+| `notebooklm-prompts` | Possibly [`GMartin-Data/notebooklm-prompts`](https://github.com/GMartin-Data/notebooklm-prompts) (~165★) — several similarly named repos exist. Confirm. |
+| `training-video-generator` | Ambiguous — `kanopi/training-video-generator` or `3thirty3gitter/training-video-generator` (NotebookLM-based); all very small. Confirm. |
+| `ai` | Too generic — thousands of repos named "ai" (e.g. `vercel/ai`); no way to attribute. Confirm. |
+| `mybrain` | Generic name, no dominant/contextual match. Confirm. |
+| `bot-creator` | Generic name, no dominant/contextual match. Confirm. |
+| `reaper` | Many unrelated namesakes (security tools, DAW plugins). Confirm. |
+| `manatee` | Many unrelated namesakes (Postgres HA, JSON libs). Confirm. |
 
 ## Notes
 
