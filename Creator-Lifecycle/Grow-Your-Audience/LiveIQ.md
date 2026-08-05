@@ -24,9 +24,11 @@ LiveIQ is implemented as a data ingestion and analytics system. It pulls creator
 - Data ingestion (Backstage exports — US/CA and UK regions)
 - Analytics database (Supabase)
 - Reporting / insight surface
+- Discord delivery bot (in progress)
 
 ### Repositories
 
 - [`Toklytics-LiveIQ`](https://github.com/BEA-BOLD-EVOLUTION/Toklytics-LiveIQ) — primary implementation _(private)_
+- [`toklytics`](https://github.com/BEA-BOLD-EVOLUTION/toklytics) — Discord bot surfacing LiveIQ analytics into Discord _(private, in progress)_
 
 > A repository should never define the architecture. This document is the source of truth; repositories are implementation details.
