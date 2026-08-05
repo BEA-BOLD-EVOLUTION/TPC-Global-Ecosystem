@@ -114,6 +114,16 @@ TPC-Global-Ecosystem
     └── Bold-Evolution-Agency.md
 ```
 
+## In Work
+
+A status view of work that is actively being built but not yet shipped. This is **not** a third branch — it's a lens over the ecosystem. Every item still belongs to a product and creator goal; it lives here only while it's in progress, and graduates out (its "in progress" note is removed) once it ships.
+
+| Item | Product | Creator Goal | Repository | Status |
+| --- | --- | --- | --- | --- |
+| toklytics Discord bot | [LiveIQ](./Creator-Lifecycle/Grow-Your-Audience/LiveIQ.md) | Grow Your Audience | [`toklytics`](https://github.com/BEA-BOLD-EVOLUTION/toklytics) _(private)_ | In progress |
+
+New in-progress work is added here when it starts and removed when it ships. Do not add speculative future work — only things actually being built.
+
 ## Guiding Principles
 
 - Organize technology by creator-goal affinity, not by products.
