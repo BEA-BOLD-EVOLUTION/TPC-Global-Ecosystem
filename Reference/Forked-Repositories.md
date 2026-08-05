@@ -14,29 +14,25 @@ This catalog preserves a pointer to each fork's **upstream original** so the org
 
 ## Impact check — forks referenced by active repos
 
-Inspecting the two consuming repos' **build files** (not just mentions) shows **no fork is a hard build/deploy dependency**. Six forks are *named* by developed repos, but in docs, code comments, or a deprecated spike script — never in a live package manifest. Deleting any of them will **not** break a build or deploy; only some documentation/scripts would point at a dead URL. The other forks in this catalog aren't referenced anywhere and are safe to delete outright.
+Only forks **slated for deletion** matter here. The TikTok LIVE forks named by `Toklytics-LiveIQ` — `TikTok-Live-Connector`, `gotiktoklive`, `TikTokLiveJava` — are now **kept** (see the Keep section), so they raise no deletion concern. That leaves three deletion-candidate forks named by `BEA-Training-Engine`, and code-search + build-file inspection shows **none is a hard build/deploy dependency**:
 
 | Fork | Named by | Actual wiring (verified) | Real impact of deleting |
 | --- | --- | --- | --- |
-| `training-video-generator` | `BEA-Training-Engine` | Cloned by `bea-training-engine-spike/setup.sh` — **but the project pivoted away** to a DIY pipeline (`src/video_renderer.py`; PIL + Kokoro TTS + ffmpeg). Findings doc calls the fork unsuitable. | Low — only the deprecated spike script breaks. Remove/repoint that clone line. |
+| `training-video-generator` | `BEA-Training-Engine` | Cloned by `bea-training-engine-spike/setup.sh` — **but the project pivoted away** to a DIY pipeline (`src/video_renderer.py`; PIL + Kokoro TTS + ffmpeg). Findings doc calls the fork unsuitable. | Low — only the deprecated spike script breaks. Repoint that clone line. |
 | `reaper` | `BEA-Training-Engine` | Only in a **draft** security-audit spec ("add as submodule"). **No `.gitmodules` exists** — never implemented. | None — update the draft spec. |
 | `full_web_converter_To_flutter_App` | `BEA-Training-Engine` | Only in a **draft** KLING mobile-wrapper spec ("tooling lead"). Not implemented. | None — update the draft spec. |
-| `TikTok-Live-Connector` | `Toklytics-LiveIQ` | App installs the **upstream npm package** `tiktok-live-connector@^2.4.3` (`package.json`; Docker runs `npm install`). Fork named only in a code comment + `CUSTOM-TIKTOK-INFRASTRUCTURE.md`. | Low — build/deploy unaffected; only those docs go stale. |
-| `gotiktoklive` | `Toklytics-LiveIQ` | Named only in a comment + doc. **No build file references it** (no `go.mod` dep anywhere in the org). | Low — no consumer found. |
-| `TikTokLiveJava` | `Toklytics-LiveIQ` | Named only in a comment + doc. **No build file references it** (no `pom.xml` dep found). | Low — no consumer found. |
 
-**Bottom line:** none of the six is a real build/deploy dependency. The only genuine runtime reference — `training-video-generator` in the spike `setup.sh` — sits on a code path the team already abandoned. Optional light cleanup so nothing points at a dead URL after deletion:
+**Bottom line:** none is a real build/deploy dependency. The only genuine runtime reference — `training-video-generator` in the spike `setup.sh` — sits on a code path the team already abandoned. Cleanup so nothing points at a dead URL after deletion:
 
-- `BEA-Training-Engine`: remove/repoint the `training-video-generator` clone in `bea-training-engine-spike/setup.sh`; update the `reaper` and `full_web_converter_To_flutter_App` draft specs.
-- `Toklytics-LiveIQ`: update the fork mentions in `lib/ai/competitive-intelligence/config.ts` (comment) and `docs/CUSTOM-TIKTOK-INFRASTRUCTURE.md` to point at the upstreams — the app already runs on the npm package.
+- `BEA-Training-Engine`: repoint the `training-video-generator` clone in `bea-training-engine-spike/setup.sh` to the upstream (`3thirty3gitter/training-video-generator`); update the `reaper` and `full_web_converter_To_flutter_App` draft specs.
 
-> _Caveat:_ this reflects each repo's **default branch** (GitHub code search) plus its `package.json`/`Dockerfile`. A separate unindexed service, a non-default branch, or a runtime-built URL could still reference a fork, though none was found. `CUSTOM-TIKTOK-INFRASTRUCTURE.md` describes `TikTok-Live-Connector` as "integrated into monitoring daemon" — if that daemon is a separate service outside this repo, check it before deleting `TikTok-Live-Connector`/`gotiktoklive`/`TikTokLiveJava`.
+> _Caveat:_ this reflects each repo's **default branch** (GitHub code search) plus its build files. A separate unindexed service, a non-default branch, or a runtime-built URL could still reference a fork, though none was found.
 
 > **Confidence note:** Upstreams are identified **by name**. The fork's exact `parent` field was not read from the GitHub API (that would require attaching write credentials to every fork), so for a plain mirror this is the upstream, but it is not `parent`-confirmed. Every upstream in the **Identified** table below was checked via the GitHub API to confirm a repo of that name **exists under the named owner**. Rows in **Needs confirmation** could not be resolved to a single upstream — confirm them before relying on the link.
 
 ## Keep — retained, not for deletion
 
-Per decision (2026-08-05), forks sourced from **EulerStream** and **isaackogan** are **kept** — they are active TikTok LIVE tooling the org relies on. **Exclude these from the deletion pass.** They remain listed in Identified upstreams below (flagged **keep**) for reference.
+Per decision (2026-08-05), **all TikTok LIVE tooling forks are kept** — this includes everything from **EulerStream** and **isaackogan** plus the TikTok LIVE client libraries. They are active tooling the org relies on. **Exclude these from the deletion pass.** They remain listed in Identified upstreams below (flagged **keep**) for reference.
 
 | Fork | Upstream | Source |
 | --- | --- | --- |
@@ -44,6 +40,10 @@ Per decision (2026-08-05), forks sourced from **EulerStream** and **isaackogan**
 | `Euler-WebSocket-SDK` | https://github.com/EulerStream/Euler-WebSocket-SDK | EulerStream |
 | `TikTok-Live-Api` | https://github.com/EulerStream/TikTok-Live-Api | EulerStream |
 | `tiktok-webcast-protobuf` | https://github.com/isaackogan/TikTok-Webcast-Protobuf | isaackogan |
+| `TikTok-Live-Connector` | https://github.com/zerodytrash/TikTok-Live-Connector | zerodytrash |
+| `TikTok-Chat-Reader` | https://github.com/zerodytrash/TikTok-Chat-Reader | zerodytrash |
+| `gotiktoklive` | https://github.com/steampoweredtaco/gotiktoklive | steampoweredtaco |
+| `TikTokLiveJava` | https://github.com/jwdeveloper/TikTokLiveJava | jwdeveloper |
 
 ## Identified upstreams
 
@@ -70,7 +70,7 @@ Per decision (2026-08-05), forks sourced from **EulerStream** and **isaackogan**
 | `faceswap` | https://github.com/deepfakes/faceswap |
 | `full_web_converter_To_flutter_App` | https://github.com/MrBeboApp/full_web_converter_To_flutter_App |
 | `getting-started-activity` | https://github.com/discord/getting-started-activity |
-| `gotiktoklive` | https://github.com/steampoweredtaco/gotiktoklive |
+| `gotiktoklive` | https://github.com/steampoweredtaco/gotiktoklive · **keep** |
 | `Local-NotebookLM` | https://github.com/Goekdeniz-Guelmez/Local-NotebookLM |
 | `marketingskills` | https://github.com/coreyhaines31/marketingskills |
 | `mcp-obsidian` | https://github.com/MarkusPfundstein/mcp-obsidian |
@@ -82,12 +82,12 @@ Per decision (2026-08-05), forks sourced from **EulerStream** and **isaackogan**
 | `Scrapegraph-ai` | https://github.com/ScrapeGraphAI/Scrapegraph-ai |
 | `stripe-node` | https://github.com/stripe/stripe-node |
 | `tailwindcss` | https://github.com/tailwindlabs/tailwindcss |
-| `TikTok-Chat-Reader` | https://github.com/zerodytrash/TikTok-Chat-Reader |
+| `TikTok-Chat-Reader` | https://github.com/zerodytrash/TikTok-Chat-Reader · **keep** |
 | `TikTok-Live-Api` | https://github.com/EulerStream/TikTok-Live-Api · **keep** |
-| `TikTok-Live-Connector` | https://github.com/zerodytrash/TikTok-Live-Connector |
+| `TikTok-Live-Connector` | https://github.com/zerodytrash/TikTok-Live-Connector · **keep** |
 | `tiktok-business-api-sdk` | https://github.com/tiktok/tiktok-business-api-sdk |
 | `tiktok-webcast-protobuf` | https://github.com/isaackogan/TikTok-Webcast-Protobuf · **keep** |
-| `TikTokLiveJava` | https://github.com/jwdeveloper/TikTokLiveJava |
+| `TikTokLiveJava` | https://github.com/jwdeveloper/TikTokLiveJava · **keep** |
 | `training-video-generator` | https://github.com/3thirty3gitter/training-video-generator |
 | `update.electronjs.org` | https://github.com/electron/update.electronjs.org |
 
