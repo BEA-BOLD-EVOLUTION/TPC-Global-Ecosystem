@@ -32,7 +32,7 @@ Only forks **slated for deletion** matter here. The TikTok LIVE forks named by `
 
 ## Keep — retained, not for deletion
 
-Per decision (2026-08-05), **all TikTok LIVE tooling forks are kept** — this includes everything from **EulerStream** and **isaackogan** plus the TikTok LIVE client libraries. They are active tooling the org relies on. **Exclude these from the deletion pass.** They remain listed in Identified upstreams below (flagged **keep**) for reference.
+Per decision (2026-08-05), **all TikTok LIVE tooling forks are kept** — this includes everything from **EulerStream** and **isaackogan**, the TikTok LIVE client libraries, and TikTok LIVE overlay tooling. They are active tooling the org relies on. **Exclude these from the deletion pass.** They remain listed in Identified upstreams below (flagged **keep**) for reference.
 
 | Fork | Upstream | Source |
 | --- | --- | --- |
@@ -44,6 +44,7 @@ Per decision (2026-08-05), **all TikTok LIVE tooling forks are kept** — this i
 | `TikTok-Chat-Reader` | https://github.com/zerodytrash/TikTok-Chat-Reader | zerodytrash |
 | `gotiktoklive` | https://github.com/steampoweredtaco/gotiktoklive | steampoweredtaco |
 | `TikTokLiveJava` | https://github.com/jwdeveloper/TikTokLiveJava | jwdeveloper |
+| `CopyTikFinity-Overlay-Editor` | https://github.com/BadWise/TikFinity-Overlay-Editor | BadWise (TikTok LIVE overlay) |
 
 ## Identified upstreams
 
@@ -60,7 +61,7 @@ Per decision (2026-08-05), **all TikTok LIVE tooling forks are kept** — this i
 | `claude-cookbooks` | https://github.com/anthropics/claude-cookbooks |
 | `claude-plugins-official` | https://github.com/anthropics/claude-plugins-official |
 | `CloakBrowser` | https://github.com/CloakHQ/CloakBrowser |
-| `CopyTikFinity-Overlay-Editor` | https://github.com/BadWise/TikFinity-Overlay-Editor |
+| `CopyTikFinity-Overlay-Editor` | https://github.com/BadWise/TikFinity-Overlay-Editor · **keep** |
 | `darwinkit` | https://github.com/progrium/darwinkit |
 | `discord-api-docs` | https://github.com/discord/discord-api-docs |
 | `electron` | https://github.com/electron/electron |
