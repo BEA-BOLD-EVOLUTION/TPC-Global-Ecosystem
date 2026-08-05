@@ -92,9 +92,9 @@ Per decision (2026-08-05), **all TikTok LIVE tooling forks are kept** — this i
 | `training-video-generator` | https://github.com/3thirty3gitter/training-video-generator |
 | `update.electronjs.org` | https://github.com/electron/update.electronjs.org |
 
-## Needs confirmation
+## Retained — pending upstream confirmation
 
-Names that map to more than one plausible upstream, or that are too generic to attribute. A strong candidate is given where one exists — please confirm the exact owner/repo (the fork's `parent` on GitHub is the definitive answer).
+Kept for now (2026-08-05) — **not** in the deletion pass. Their upstream isn't pinned to a single repo yet; confirm the exact source (the fork's `parent` on GitHub is definitive) before any future deletion so the reference isn't lost.
 
 | Org fork | Best candidate / note |
 | --- | --- |
@@ -104,11 +104,18 @@ Names that map to more than one plausible upstream, or that are too generic to a
 | `agent-skillsnew` | The "…new" suffix implies a rename; base upstream is one of the ambiguous agent-skills repos above. Confirm. |
 | `notebooklm-skill` | Two strong candidates: [`PleasePrompto/notebooklm-skill`](https://github.com/PleasePrompto/notebooklm-skill) (~7.5k★) or [`claude-world/notebooklm-skill`](https://github.com/claude-world/notebooklm-skill) (~406★). Confirm which. |
 | `notebooklm-prompts` | Possibly [`GMartin-Data/notebooklm-prompts`](https://github.com/GMartin-Data/notebooklm-prompts) (~165★) — several similarly named repos exist. Confirm. |
-| `ai` | Too generic — thousands of repos named "ai" (e.g. `vercel/ai`); no way to attribute. Confirm. |
-| `mybrain` | Generic name, no dominant/contextual match. Confirm. |
-| `bot-creator` | Generic name, no dominant/contextual match. Confirm. |
-| `reaper` | Many unrelated namesakes (security tools, DAW plugins). Confirm. |
-| `manatee` | Many unrelated namesakes (Postgres HA, JSON libs). Confirm. |
+
+## Deleted without a captured upstream
+
+Removed (2026-08-05) by decision despite an unconfirmed upstream — generic names with no dominant match, so no reference link could be saved. Included in `delete-forks.sh`.
+
+| Org fork | Note |
+| --- | --- |
+| `ai` | Too generic — thousands of repos named "ai"; no way to attribute. |
+| `mybrain` | Generic name, no dominant/contextual match. |
+| `bot-creator` | Generic name, no dominant/contextual match. |
+| `reaper` | Many unrelated namesakes; also named in BEA-Training-Engine draft specs (no code impact — those refs go stale). |
+| `manatee` | Many unrelated namesakes (Postgres HA, JSON libs). |
 
 ## Notes
 

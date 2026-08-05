@@ -10,10 +10,14 @@
 #   - KEEP (9): Euler-Connect, Euler-WebSocket-SDK, TikTok-Live-Api,
 #     tiktok-webcast-protobuf, TikTok-Live-Connector, TikTok-Chat-Reader,
 #     gotiktoklive, TikTokLiveJava, CopyTikFinity-Overlay-Editor
-#   - NEEDS CONFIRMATION (11): skills, agent-skills, agentskills, agent-skillsnew,
-#     notebooklm-skill, notebooklm-prompts, ai, mybrain, bot-creator, reaper,
-#     manatee  (upstream unconfirmed — pin it before deleting so the reference
-#     isn't lost)
+#   - RETAINED, pending upstream confirmation (6): skills, agent-skills,
+#     agentskills, agent-skillsnew, notebooklm-skill, notebooklm-prompts
+#     (kept for now by decision; confirm upstreams before any future deletion)
+#
+# The 5 generic forks below (ai, bot-creator, manatee, mybrain, reaper) are
+# deleted by decision even though their upstream could not be confirmed — no
+# reference link was captured for them. `reaper` is also named in some
+# BEA-Training-Engine draft specs (no code impact; those references go stale).
 #   - Archived non-fork duplicates (may hold unique history — review separately)
 #
 # Requires: gh CLI authenticated with the delete_repo scope:
@@ -32,10 +36,12 @@ ORG="BEA-BOLD-EVOLUTION"
 REPOS=(
   12-factor-agents
   Agent-Skills-for-Context-Engineering
+  ai
   anthropic-sdk-typescript
   awesome-notebookLM-prompts
   awesome-react
   bazelisk
+  bot-creator
   casterlabs-ui
   claude-code
   claude-cookbooks
@@ -49,13 +55,16 @@ REPOS=(
   full_web_converter_To_flutter_App
   getting-started-activity
   Local-NotebookLM
+  manatee
   marketingskills
   mcp-obsidian
+  mybrain
   notebooklm-mcp-secure
   notebooklm-py
   obs-studio
   openclaw
   prompts.chat
+  reaper
   Scrapegraph-ai
   stripe-node
   tailwindcss
